@@ -1,5 +1,6 @@
 // Makes the blog post of a release from its GitHub release: the notes become the text, the poster
-// attached to the release becomes the cover, the publication day becomes the date.
+// attached to the release becomes the cover, the publication day becomes the date, and the
+// YouTube video the poster links to, if any, becomes `video`: the cover then plays it.
 //
 //   node scripts/release-post.mjs <version>...    e.g. pnpm release-post 0.45.0
 //
@@ -36,6 +37,8 @@ function write(version) {
   else console.warn(`${version}: no ${poster} on the release; the post goes without a cover`);
 
   const body = notesBody(release.body, version);
+  // A release with a video links it from the poster block of its notes.
+  const video = release.body.match(/<!-- release-poster -->[\s\S]*?<a href="([^"]+)"[\s\S]*?<!-- \/release-poster -->/)?.[1];
   const head = {
     title: JSON.stringify(`Termide ${version}`),
     description: JSON.stringify(summary(body, version)),
@@ -43,6 +46,7 @@ function write(version) {
     kind: 'release',
     version,
     ...(hasPoster && { cover: './cover.jpg', coverAlt: JSON.stringify(`Termide ${version} release poster`) }),
+    ...(video && { video: JSON.stringify(video) }),
     ...keptFields(join(dir, 'en.md')),
   };
 

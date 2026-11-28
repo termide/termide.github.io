@@ -213,6 +213,54 @@
     height: auto;
 }
 
+/* A cover that plays the post's video: a play button over it, YouTube in its place once clicked. */
+.post-video {
+    cursor: auto;
+}
+
+.post-video a {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.post-video-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 4.5rem;
+    height: 4.5rem;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.72);
+    box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85);
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.post-video-play::after {
+    content: "";
+    position: absolute;
+    left: 54%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-style: solid;
+    border-width: 0.8rem 0 0.8rem 1.3rem;
+    border-color: transparent transparent transparent #fff;
+}
+
+.post-video a:hover .post-video-play,
+.post-video a:focus-visible .post-video-play {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: rgb(220 0 0 / 0.9);
+}
+
+.post-video iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
 .post-footer {
     display: flex;
     flex-wrap: wrap;

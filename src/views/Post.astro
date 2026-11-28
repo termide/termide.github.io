@@ -12,7 +12,10 @@ interface Props { locale: Locale; post: Post }
 const { locale, post } = Astro.props;
 const { Content } = await render(post);
 const slug = slugOf(post);
-const { title, subtitle, description, date, updated, kind, version, tags, cover, coverAlt, coverInPost, discussion } = post.data;
+const { title, subtitle, description, date, updated, kind, version, tags, cover, coverAlt, coverInPost, video, discussion } = post.data;
+// YouTube is loaded only once the reader plays the video: until then the cover stands in for it.
+const youtube = video?.match(/(?:[?&]v=|youtu\.be\/|shorts\/)([\w-]+)/)?.[1];
+const embed = (autoplay: boolean) => `https://www.youtube-nocookie.com/embed/${youtube}?rel=0${autoplay ? '&autoplay=1' : ''}`;
 const ogImage = cover && absoluteUrl((await getImage({ src: cover, width: 1200, format: 'jpg' })).src);
 const jsonld = {
   '@context': 'https://schema.org',
@@ -40,7 +43,18 @@ const jsonld = {
       {subtitle && <p class="post-subtitle">{subtitle}</p>}
       <Tags locale={locale} tags={tags} />
     </header>
-    {cover && coverInPost && (
+    {youtube && cover && coverInPost ? (
+      <figure class="post-cover post-video terminal-frame neon-border">
+        <a href={video} data-youtube={youtube} aria-label={t(locale, 'blog.watch')} title={t(locale, 'blog.watch')} target="_blank" rel="noopener">
+          <Image src={cover} alt={coverAlt ?? ''} widths={[800, 1600]} sizes="(max-width: 860px) 100vw, 800px" loading="eager" />
+          <span class="post-video-play" aria-hidden="true"></span>
+        </a>
+      </figure>
+    ) : youtube ? (
+      <figure class="post-cover post-video terminal-frame neon-border">
+        <iframe src={embed(false)} title={title} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </figure>
+    ) : cover && coverInPost && (
       <figure class="post-cover terminal-frame neon-border" data-lightbox>
         <Image src={cover} alt={coverAlt ?? ''} widths={[800, 1600]} sizes="(max-width: 860px) 100vw, 800px" loading="eager" />
       </figure>
@@ -57,4 +71,17 @@ const jsonld = {
       <a class="post-back" href={localePath(locale, '/blog/')}>&lt; {t(locale, 'blog.back')}</a>
     </footer>
   </article>
+  {youtube && cover && coverInPost && (
+    <script is:inline define:vars={{ src: embed(true), title }}>
+      document.querySelector('a[data-youtube]')?.addEventListener('click', (event) => {
+        event.preventDefault();
+        const frame = document.createElement('iframe');
+        frame.src = src;
+        frame.title = title;
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        event.currentTarget.replaceWith(frame);
+      });
+    </script>
+  )}
 </Base>

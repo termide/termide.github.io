@@ -29,6 +29,8 @@ output. See `README.md` for the layout and commands.
 - A release post is the release's GitHub notes and poster, made by `pnpm release-post <version>`
   (`scripts/release-post.mjs`); fix its text in the notes and rerun, edit only its head fields by hand.
   Its translations are `ru.md` / `zh.md`: plain Markdown, since the notes are not MDX-safe.
+- A post's `video` (a YouTube URL; for a release, the one its poster links to) turns the cover into the
+  video's player; YouTube loads only when played. Translations copy it with the other head fields.
 - Every claim comes from the main repository: its release notes, `doc/en/`, the code. Keys, settings and
   labels are spelled as termide shows them; in translations, use the label termide shows in that language
   (`crates/i18n/i18n/<lang>.toml`).

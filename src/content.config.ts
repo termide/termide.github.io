@@ -34,6 +34,8 @@ const posts = defineCollection({
         coverAlt: z.string().optional(),
         /** Whether the post page shows the cover above the text; off when the text opens with the same picture. */
         coverInPost: z.boolean().default(true),
+        /** The post's YouTube video: the cover in the post becomes its player, loaded only when played. */
+        video: z.url().regex(/^https:\/\/(www\.)?(youtube\.com\/(watch\?v=|shorts\/)|youtu\.be\/)[\w-]+/, 'a YouTube video URL').optional(),
         /** Link to the post's Telegram discussion, once the announcement is out. */
         discussion: z.url().optional(),
         draft: z.boolean().default(false),
