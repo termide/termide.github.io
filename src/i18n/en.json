@@ -522,6 +522,7 @@
       "file-manager": "file manager",
       "git": "git",
       "editor": "editor",
+      "database": "database",
       "plugins": "plugins",
       "far": "Far habits",
       "remote": "remote work"

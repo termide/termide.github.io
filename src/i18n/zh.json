@@ -522,6 +522,7 @@
       "file-manager": "文件管理器",
       "git": "git",
       "editor": "编辑器",
+      "database": "数据库",
       "plugins": "插件",
       "far": "Far 习惯",
       "remote": "远程工作"

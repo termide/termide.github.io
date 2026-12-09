@@ -1,0 +1,54 @@
+---
+sourceHash: "8af9c5d9348d"
+title: 终端里的数据库查看器
+subtitle: SQLite、PostgreSQL、MySQL 和 MariaDB，不必离开 termide——用键盘过滤、排序和修改值
+description: "termide 在独立面板中打开 SQLite、PostgreSQL、MySQL 和 MariaDB 数据库：过滤和排序任意列、就地修改单元格或整行、切换表——全部用键盘，无需安装客户端。"
+date: 2026-12-09
+kind: guide
+version: 0.24.0
+tags: [database]
+video: "https://www.youtube.com/watch?v=aUFpX55Pti0"
+---
+
+import Keys from '../../../components/mdx/Keys.astro';
+import Shot from '../../../components/mdx/Shot.astro';
+import filter from './database-filter.png';
+import row from './database-row.png';
+
+让我们通过一个小型的练习项目——一个管理商品和库存的商店——来看看 termide 中如何操作数据库。你正在写代码：编辑器打开着 `inventory/report.py`，终端面板里跑着测试，而一个答案在数据库里的问题出现了——哪些商品的库存跌到了补货点以下？termide 直接在数据库查看器面板里回答这个问题，不需要第三方工具：查看器把 SQLite、PostgreSQL、MySQL 和 MariaDB 打开在独立面板里——就在读取它们的代码旁边。
+
+## 打开数据库
+
+任何受支持的数据库都可以从菜单「窗口 ▸ 打开…」的模态框或按 <Keys k="Ctrl+G" /> 打开——它既接受文件路径，也接受连接地址。如果不想每次都输入地址，可以把数据库加入书签：添加书签（<Keys k="Alt+B" />，或「书签」菜单），在 *路径* 字段填入地址。密码则不要写进地址：服务器拒绝登录时，termide 会自己询问，或从[密码库](https://github.com/termide/termide/blob/main/doc/zh/passwords.md)取密码，并提供勾选框保存到这里。随窗口布局一起保存的密码不会进入布局文件。
+
+| 引擎 | 地址示例 |
+|------|----------|
+| SQLite | `sqlite:///绝对路径/app.db` |
+| PostgreSQL | `postgres://user@host:5432/mydb` |
+| MySQL / MariaDB | `mysql://user@host:3306/mydb` |
+
+而在我们的例子里，什么都不用输入：本地的数据库文件直接从文件管理器面板打开即可。对 `.db`、`.sqlite` 或 `.db3` 文件按 <Keys k="Enter" />，它会在数据库查看器中打开，而不是 hex 查看器——上面是表选择器、下面是行网格的一个面板。
+
+<Shot src={filter} alt="data/inventory.db 的数据库面板：items 表按 category 过滤——三行，category 列标题上有 ▽ 标记，状态栏显示 rows 1–3 of 3 · filter: 1" caption="按 Paint 类别过滤后的 items 表。列标题上的 ▽ 表示该列已过滤；状态栏显示还剩多少行。" />
+
+## 过滤和排序，光标在哪就在哪
+
+这里和 termide 的其它地方一样，按键都从光标出发：在数据库查看器里，光标停在单元格上——就像文件管理器里它停在文件上一样。<Keys k="Ctrl+F" /> 在光标所在的列上打开过滤对话框：表的每一列各得一行，各有自己的操作符和值。输入值，操作符会自动选择——文本用 `contains`，数字用比较——也可以从下拉列表手动设置。同时过滤多列也行得通——它们的条件会一起生效。
+
+排序可以点列标题，或按 <Keys k="S" /> 快捷键：每按一次，依次在升序、降序和「不排序」之间切换。在 PostgreSQL 上，termide 还会把主键加进排序——这样你修改某行时页面保持稳定。
+
+## 修改单元格，或整行
+
+在单元格上按 <Keys k="Enter" />，它就变成文本字段：输入新值，<Keys k="Enter" /> 保存，<Keys k="Esc" /> 放弃。输入的文本按列的类型解释，所以数值列得到的是数字，而不是当成文本的数字串；没有改动的值根本不会发查询。每次修改都是按主键寻址的单行 `UPDATE`；如果该行在此期间被删除，面板会直说，而不是假装修改成功了。
+
+<Keys k="Space" /> 打开整行：每一列单独一行，值完整显示。这对长文本、JSON 和比面板更宽的行都适用。那里也能修改值；接受 NULL 的列有 `[ ] NULL` 勾选框，底部的按钮可以把行复制为 TSV、JSON 或 `INSERT`。
+
+<Shot src={row} alt="items 表上的行对话框：sku PT-2211，name Exterior paint, slate 5 l，category Paint 带 NULL 勾选框，unit_price 41.5，reorder_point 6，supplier Colorline，以及保存、复制 TSV、复制 JSON、复制 INSERT、取消按钮" caption="行对话框：每个值完整显示、可修改，带 NULL 勾选框，可复制为 TSV、JSON 或 INSERT。" />
+
+## 天生安静
+
+浏览时面板只发 `SELECT` 和目录查询；在你修改值之前，它什么都不往数据库里写——SQLite 文件甚至以只读方式打开，第一次修改时才重新以写方式打开。行按窗口加载，内存里始终只有当前窗口。<Keys k="Tab" /> 把焦点切到表列表，在下拉列表里按 <Keys k="Enter" /> 就跳到另一张表。
+
+说明一下——这是查看器，不是完整的 SQL 客户端：没有任意查询编辑器，值要一格/一行一格地改。
+
+所有按键都在帮助窗口（<Keys k="F1" />）里列出，可在 `[database.keybindings]` 下配置，并在[文档](https://github.com/termide/termide/blob/main/doc/zh/database.md)中完整说明。

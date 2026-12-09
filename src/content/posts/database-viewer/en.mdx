@@ -1,0 +1,53 @@
+---
+title: A database viewer in your terminal
+subtitle: SQLite, PostgreSQL, MySQL and MariaDB without leaving termide — filter, sort and edit values from the keyboard
+description: "termide opens SQLite, PostgreSQL, MySQL and MariaDB databases in a panel of its own: filter and sort any column, edit a cell in place or a whole row, switch tables — all from the keyboard, with no client to install."
+date: 2026-12-09
+kind: guide
+version: 0.24.0
+tags: [database]
+video: "https://www.youtube.com/watch?v=aUFpX55Pti0"
+---
+
+import Keys from '../../../components/mdx/Keys.astro';
+import Shot from '../../../components/mdx/Shot.astro';
+import filter from './database-filter.png';
+import row from './database-row.png';
+
+Let's look at working with databases in termide through a small practice project — a shop that keeps track of its goods and stock. You are working on the code: the editor has `inventory/report.py` open, the tests run in a terminal panel, and a question has come up whose answer lies in the database — which items have fallen below their reorder point? Termide answers it right in the database viewer panel, with no third-party tools: the viewer opens SQLite, PostgreSQL, MySQL and MariaDB in a panel of its own — next to the code that reads them.
+
+## Opening a database
+
+Any supported database opens from the menu's **Windows ▸ Open…** modal or with <Keys k="Ctrl+G" /> — it takes a file path as well as a connection address. So you do not have to type the address every time, the database can be added to the bookmarks: add a bookmark (<Keys k="Alt+B" />, or the Bookmarks menu) and put the address in its *Path* field. Keep the password out of the address meanwhile: when the server refuses the login, termide asks for it itself, or takes it from the [password vault](https://github.com/termide/termide/blob/main/doc/en/passwords.md), offering with a checkbox to keep it there. And a password saved together with the window layout never lands in the layout file.
+
+| Engine | Address example |
+|--------|-----------------|
+| SQLite | `sqlite:///absolute/path/to/app.db` |
+| PostgreSQL | `postgres://user@host:5432/mydb` |
+| MySQL / MariaDB | `mysql://user@host:3306/mydb` |
+
+In our case there is nothing to type at all: a local database file opens straight from the file manager panel. Press <Keys k="Enter" /> on a `.db`, `.sqlite` or `.db3` file, and it opens not in the hex viewer but in the database viewer: a panel with the table selector on top and a grid of rows below.
+
+<Shot src={filter} alt="The database panel on data/inventory.db: the items table filtered to category contains paint — three rows, a ▽ mark on the category column header, and rows 1–3 of 3 · filter: 1 in the status line" caption="The items table, filtered to the Paint category. The ▽ mark on the column header says the column is filtered; the status line counts what is left." />
+
+## Filter and sort, where the cursor is
+
+Here, as everywhere in termide, the keys work from the cursor: in the database viewer the cursor stands on a cell — the way it stands on a file in the file manager. <Keys k="Ctrl+F" /> opens the filter dialog on the column the cursor is in: every column of the table gets a line of its own, with its operator and value. Start typing a value and the operator picks itself — `contains` for text, a comparison for numbers. Or set the operator from the dropdown by hand. Filtering several columns at once works too — their conditions run together.
+
+Sorting is a click on the column header or the <Keys k="S" /> hotkey: each press cycles it ascending, then descending, and back to unsorted. On PostgreSQL termide adds the primary key to the order as well — so the pages stay stable while you edit a row.
+
+## Edit a cell, or the whole row
+
+Press <Keys k="Enter" /> on a cell and it turns into a text field: type the new value, <Keys k="Enter" /> saves it, <Keys k="Esc" /> discards it. The typed text is interpreted against the column's type, so a numeric column gets a number, not a string of digits; a value that did not change runs no query at all. Each edit is an `UPDATE` of one row, found by its primary key, and if that row was deleted meanwhile, the panel says so plainly instead of pretending the edit landed.
+
+<Keys k="Space" /> opens the whole row: every column on a line of its own, the value in full. That is handy for long text, JSON, and rows too wide for the panel. Values are editable there too; a column that accepts NULL has its `[ ] NULL` checkbox, and the buttons at the bottom copy the row as TSV, JSON or an `INSERT`.
+
+<Shot src={row} alt="The row dialog over the items table: sku PT-2211, name Exterior paint, slate 5 l, category Paint with a NULL checkbox, unit_price 41.5, reorder_point 6, supplier Colorline, and the buttons Save, Copy TSV, Copy JSON, Copy INSERT, Cancel" caption="The row dialog: every value in full, editable, with NULL checkboxes and copies as TSV, JSON or INSERT." />
+
+## Quiet by design
+
+For browsing, the panel sends only `SELECT` and catalog queries, and until you edit a value it writes nothing to the database — a SQLite file is even held open read-only and reopened for writing on the first edit. Rows load in windows, and only the current window is held in memory. <Keys k="Tab" /> switches the focus to the table list, and <Keys k="Enter" /> in its dropdown takes you to another table.
+
+For the record — this is a viewer, not a full SQL client: there is no ad-hoc query editor, and values are edited one cell/row at a time.
+
+Every key is listed in the help window (<Keys k="F1" />), configurable under `[database.keybindings]`, and written up in full in the [documentation](https://github.com/termide/termide/blob/main/doc/en/database.md).
