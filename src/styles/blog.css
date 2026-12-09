@@ -95,8 +95,14 @@
 .post-card-cover img {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+}
+
+/* The card's row is as tall as the text beside it; keep the whole cover in
+   view when the text is the taller of the two. */
+.post-card-cover {
+    display: flex;
+    align-items: center;
 }
 
 .post-card-body {
