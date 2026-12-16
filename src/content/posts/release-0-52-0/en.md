@@ -1,6 +1,6 @@
 ---
 title: "Termide 0.52.0"
-description: "What termide 0.52.0 brings: 3 additions, 4 changes, 10 fixes and 2 security fixes."
+description: "What termide 0.52.0 brings: 3 additions, 4 changes, 10 fixes, 2 security fixes and 11 performance improvements."
 date: 2026-12-09
 kind: release
 version: 0.52.0

@@ -1,6 +1,6 @@
 ---
 title: "Termide 0.9.1: Linux console colors, remote branches"
-description: "What termide 0.9.1 brings: 3 additions, 5 changes and 2 fixes."
+description: "What termide 0.9.1 brings: 3 additions, 5 changes, 2 fixes and 1 performance improvement."
 date: 2026-01-21
 kind: release
 version: 0.9.1

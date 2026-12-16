@@ -1,7 +1,7 @@
 ---
-sourceHash: "bc338e6c5e39"
+sourceHash: "457a6b04ee2e"
 title: "Termide 0.4.0：每种文字都正确换行"
-description: "termide 0.4.0 带来的内容：7 项新增、4 项变更和 4 项修复。"
+description: "termide 0.4.0 带来的内容：7 项新增、4 项变更、4 项修复和 1 项性能改进。"
 date: 2025-12-06
 kind: release
 version: 0.4.0

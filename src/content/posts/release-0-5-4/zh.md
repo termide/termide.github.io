@@ -1,7 +1,7 @@
 ---
-sourceHash: "c79fc9f03ac4"
+sourceHash: "32d0e4bd86dc"
 title: "Termide 0.5.4: 在已打开的会话之间切换"
-description: "termide 0.5.4 带来了什么：2 项新增和 3 项修复。"
+description: "termide 0.5.4 带来了什么：2 项新增、3 项修复和 1 项性能改进。"
 date: 2025-12-15
 kind: release
 version: 0.5.4

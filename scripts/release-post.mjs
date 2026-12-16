@@ -71,7 +71,7 @@ function notesBody(text, version) {
 
 /** The feed card's line until an editor writes a better one: what the release holds, by section. */
 function summary(text, version) {
-  const words = { Added: ['addition', 'additions'], Changed: ['change', 'changes'], Fixed: ['fix', 'fixes'], Removed: ['removal', 'removals'], Security: ['security fix', 'security fixes'], Breaking: ['breaking change', 'breaking changes'] };
+  const words = { Added: ['addition', 'additions'], Changed: ['change', 'changes'], Fixed: ['fix', 'fixes'], Removed: ['removal', 'removals'], Security: ['security fix', 'security fixes'], Performance: ['performance improvement', 'performance improvements'], Breaking: ['breaking change', 'breaking changes'] };
   const parts = [];
   for (const [, name, items] of text.matchAll(/^## (\w+)\n([\s\S]*?)(?=^## |(?![\s\S]))/gm)) {
     const n = (items.match(/^- /gm) ?? []).length;

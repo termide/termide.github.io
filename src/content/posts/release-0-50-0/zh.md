@@ -1,7 +1,7 @@
 ---
-sourceHash: "14960ef46670"
+sourceHash: "92a2090a6c64"
 title: "Termide 0.50.0：按块暂存、SMB 与 NFS 共享"
-description: "termide 0.50.0 带来了什么：21 项新增、10 项变更、4 项移除、54 项修复和 5 项安全修复。"
+description: "termide 0.50.0 带来了什么：21 项新增、10 项变更、4 项移除、54 项修复、5 项安全修复和 6 项性能改进。"
 date: 2026-11-16
 kind: release
 version: 0.50.0

@@ -1,7 +1,7 @@
 ---
-sourceHash: "4d30e64659e9"
+sourceHash: "d695f6a6ba0f"
 title: "Termide 0.51.0"
-description: "termide 0.51.0 带来了什么：11 项新增、10 项变更、84 项修复和 20 项安全修复。"
+description: "termide 0.51.0 带来了什么：11 项新增、10 项变更、84 项修复、20 项安全修复和 6 项性能改进。"
 date: 2026-11-30
 kind: release
 version: 0.51.0

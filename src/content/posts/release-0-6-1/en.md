@@ -1,6 +1,6 @@
 ---
 title: "Termide 0.6.1: Live theme preview"
-description: "What termide 0.6.1 brings: 2 additions and 3 fixes."
+description: "What termide 0.6.1 brings: 2 additions, 3 fixes and 2 performance improvements."
 date: 2025-12-16
 kind: release
 version: 0.6.1

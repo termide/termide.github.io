@@ -1,7 +1,7 @@
 ---
-sourceHash: "c79fc9f03ac4"
+sourceHash: "32d0e4bd86dc"
 title: "Termide 0.5.4: переключение между открытыми сессиями"
-description: "Что нового в termide 0.5.4: 2 добавления и 3 исправления."
+description: "Что нового в termide 0.5.4: 2 добавления, 3 исправления и 1 улучшение производительности."
 date: 2025-12-15
 kind: release
 version: 0.5.4

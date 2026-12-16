@@ -1,7 +1,7 @@
 ---
-sourceHash: "2f3f840a9f9c"
+sourceHash: "603894ca42f3"
 title: "Termide 0.17.4: фильтр git diff по типу изменений"
-description: "Что нового в termide 0.17.4: 1 добавление и 3 исправления."
+description: "Что нового в termide 0.17.4: 1 добавление, 3 исправления и 2 улучшения производительности."
 date: 2026-03-24
 kind: release
 version: 0.17.4

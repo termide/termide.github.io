@@ -1,6 +1,6 @@
 ---
 title: "Termide 0.4.0: Every script, wrapped right"
-description: "What termide 0.4.0 brings: 7 additions, 4 changes and 4 fixes."
+description: "What termide 0.4.0 brings: 7 additions, 4 changes, 4 fixes and 1 performance improvement."
 date: 2025-12-06
 kind: release
 version: 0.4.0

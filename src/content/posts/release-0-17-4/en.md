@@ -1,6 +1,6 @@
 ---
 title: "Termide 0.17.4: Filter the git diff by change"
-description: "What termide 0.17.4 brings: 1 addition and 3 fixes."
+description: "What termide 0.17.4 brings: 1 addition, 3 fixes and 2 performance improvements."
 date: 2026-03-24
 kind: release
 version: 0.17.4

@@ -1,6 +1,6 @@
 ---
 title: "Termide 0.5.3: Steadier git status, no stray clipboard copies"
-description: "What termide 0.5.3 brings: 4 fixes and 1 change."
+description: "What termide 0.5.3 brings: 4 fixes, 1 change and 1 performance improvement."
 date: 2025-12-15
 kind: release
 version: 0.5.3

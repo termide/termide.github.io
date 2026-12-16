@@ -1,6 +1,6 @@
 ---
 title: "Termide 0.50.0: hunk staging, SMB and NFS shares"
-description: "What termide 0.50.0 brings: 21 additions, 10 changes, 4 removals, 54 fixes and 5 security fixes."
+description: "What termide 0.50.0 brings: 21 additions, 10 changes, 4 removals, 54 fixes, 5 security fixes and 6 performance improvements."
 date: 2026-11-16
 kind: release
 version: 0.50.0

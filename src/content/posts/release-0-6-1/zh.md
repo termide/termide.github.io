@@ -1,7 +1,7 @@
 ---
-sourceHash: "de0ae0d32aee"
+sourceHash: "f25d164dc1ab"
 title: "Termide 0.6.1: 主题实时预览"
-description: "termide 0.6.1 带来了什么：2 项新增和 3 项修复。"
+description: "termide 0.6.1 带来了什么：2 项新增、3 项修复和 2 项性能改进。"
 date: 2025-12-16
 kind: release
 version: 0.6.1

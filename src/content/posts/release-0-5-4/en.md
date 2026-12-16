@@ -1,6 +1,6 @@
 ---
 title: "Termide 0.5.4: Switch between open sessions"
-description: "What termide 0.5.4 brings: 2 additions and 3 fixes."
+description: "What termide 0.5.4 brings: 2 additions, 3 fixes and 1 performance improvement."
 date: 2025-12-15
 kind: release
 version: 0.5.4

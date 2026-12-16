@@ -1,7 +1,7 @@
 ---
-sourceHash: "2f3f840a9f9c"
+sourceHash: "603894ca42f3"
 title: "Termide 0.17.4：按变更类型过滤 git 差异"
-description: "termide 0.17.4 带来了什么：1 项新增和 3 项修复。"
+description: "termide 0.17.4 带来了什么：1 项新增、3 项修复和 2 项性能改进。"
 date: 2026-03-24
 kind: release
 version: 0.17.4

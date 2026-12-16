@@ -1,7 +1,7 @@
 ---
-sourceHash: "867ac00c950d"
+sourceHash: "14b3d1936798"
 title: "Termide 0.5.3: git 状态更稳定，不再误复制到剪贴板"
-description: "termide 0.5.3 带来了什么：4 项修复和 1 项变更。"
+description: "termide 0.5.3 带来了什么：4 项修复、1 项变更和 1 项性能改进。"
 date: 2025-12-15
 kind: release
 version: 0.5.3

@@ -1,7 +1,7 @@
 ---
-sourceHash: "2ad8cc63a86e"
+sourceHash: "e98503b90029"
 title: "Termide 0.5.0: 文件在你不知情时被改动，现在会提醒你"
-description: "termide 0.5.0 带来了什么：5 项新增、6 项变更和 6 项修复。"
+description: "termide 0.5.0 带来了什么：5 项新增、6 项变更、6 项修复和 4 项性能改进。"
 date: 2025-12-13
 kind: release
 version: 0.5.0

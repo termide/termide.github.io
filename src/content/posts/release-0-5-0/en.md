@@ -1,6 +1,6 @@
 ---
 title: "Termide 0.5.0: Notices when files change under you"
-description: "What termide 0.5.0 brings: 5 additions, 6 changes and 6 fixes."
+description: "What termide 0.5.0 brings: 5 additions, 6 changes, 6 fixes and 4 performance improvements."
 date: 2025-12-13
 kind: release
 version: 0.5.0

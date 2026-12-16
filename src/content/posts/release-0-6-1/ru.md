@@ -1,7 +1,7 @@
 ---
-sourceHash: "de0ae0d32aee"
+sourceHash: "f25d164dc1ab"
 title: "Termide 0.6.1: живой предпросмотр тем"
-description: "Что нового в termide 0.6.1: 2 добавления и 3 исправления."
+description: "Что нового в termide 0.6.1: 2 добавления, 3 исправления и 2 улучшения производительности."
 date: 2025-12-16
 kind: release
 version: 0.6.1

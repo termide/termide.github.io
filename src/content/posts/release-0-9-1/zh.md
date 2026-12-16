@@ -1,7 +1,7 @@
 ---
-sourceHash: "373ea637f593"
+sourceHash: "60d8358d60c8"
 title: "Termide 0.9.1: Linux 控制台配色，远程分支"
-description: "termide 0.9.1 带来了什么：3 项新增、5 项变更和 2 项修复。"
+description: "termide 0.9.1 带来了什么：3 项新增、5 项变更、2 项修复和 1 项性能改进。"
 date: 2026-01-21
 kind: release
 version: 0.9.1
