@@ -15,4 +15,6 @@ mkdir -p "$here/public/assets/screenshots" "$here/public/assets/themes"
 cp "$site"/screenshots/* "$here/public/assets/screenshots/"
 cp "$site"/themes/* "$here/public/assets/themes/" 2>/dev/null || true
 [ -f "$site/og.png" ] && cp "$site/og.png" "$here/public/assets/og.png"
+"$here/scripts/optimize-shots.sh"
+"$here/scripts/optimize-shots.sh" "$here/public/assets/themes"
 git -C "$here" status --short -- public/assets

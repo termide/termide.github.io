@@ -24,43 +24,43 @@
   "slides": [
     {
       "id": "overview",
-      "image": "assets/screenshots/overview.png"
+      "image": "assets/screenshots/overview.webp"
     },
     {
       "id": "agent",
-      "image": "assets/screenshots/agent.png"
+      "image": "assets/screenshots/agent.webp"
     },
     {
       "id": "files",
-      "image": "assets/screenshots/file-manager.png"
+      "image": "assets/screenshots/file-manager.webp"
     },
     {
       "id": "detach",
-      "image": "assets/screenshots/detach.gif"
+      "image": "assets/screenshots/detach.mp4"
     },
     {
       "id": "git",
-      "image": "assets/screenshots/git.png"
+      "image": "assets/screenshots/git.webp"
     },
     {
       "id": "db",
-      "image": "assets/screenshots/db.png"
+      "image": "assets/screenshots/db.webp"
     },
     {
       "id": "monitor",
-      "image": "assets/screenshots/monitor.png"
+      "image": "assets/screenshots/monitor.webp"
     },
     {
       "id": "docs",
-      "image": "assets/screenshots/markdown.png"
+      "image": "assets/screenshots/markdown.webp"
     },
     {
       "id": "hex",
-      "image": "assets/screenshots/hex.png"
+      "image": "assets/screenshots/hex.webp"
     },
     {
       "id": "themes",
-      "image": "assets/screenshots/themes.png"
+      "image": "assets/screenshots/themes.webp"
     }
   ],
   "homes": {
@@ -82,7 +82,7 @@
     ]
   },
   "agent": {
-    "image": "assets/screenshots/agent.gif",
+    "image": "assets/screenshots/agent.mp4",
     "items": [
       "models",
       "permissions",

@@ -14,6 +14,10 @@ const { locale } = Astro.props;
 const s = (path: string) => t(locale, path);
 
 const slides = data.slides.map((slide) => ({ text: s(`hero.slides.${slide.id}`), image: `/${slide.image}` }));
+// A recording is an .mp4 with its first frame beside it as <name>-poster.webp (scripts/optimize-shots.sh).
+const isVideo = (src: string) => src.endsWith('.mp4');
+const posterOf = (src: string) => src.replace(/\.mp4$/, '-poster.webp');
+const agentMedia = `/${data.agent.image}`;
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -73,9 +77,15 @@ const custom = data.theme_custom;
           <span class="terminal-dot green"></span>
           <span class="terminal-title">demo@demo: ~/project — termide</span>
         </div>
+        {/* Only the first slide loads with the page; js/main.js fetches each next one while
+            the current one shows (data-src), so they do not all compete with the first. */}
         <div class="hero-screenshots">
-          {slides.map((slide, i) => (
-            <img src={slide.image} alt={slide.text} class:list={['screenshot', { active: i === 0 }]} loading={i === 0 ? undefined : 'lazy'} />
+          {slides.map((slide, i) => isVideo(slide.image) ? (
+            <video data-src={slide.image} data-poster={posterOf(slide.image)} aria-label={slide.text} class:list={['screenshot', { active: i === 0 }]} muted loop playsinline preload="none"></video>
+          ) : i === 0 ? (
+            <img src={slide.image} alt={slide.text} class="screenshot active" fetchpriority="high" width="1640" height="960" />
+          ) : (
+            <img data-src={slide.image} alt={slide.text} class="screenshot" decoding="async" width="1640" height="960" />
           ))}
         </div>
       </div>
@@ -119,7 +129,11 @@ const custom = data.theme_custom;
     </div>
     <div class="agent-layout">
       <div class="terminal-frame neon-border agent-shot">
-        <img src={`/${data.agent.image}`} alt="Termide agent panel" class="screenshot" loading="lazy" />
+        {isVideo(agentMedia) ? (
+          <video data-src={agentMedia} poster={posterOf(agentMedia)} aria-label="Termide agent panel" class="screenshot" muted loop playsinline preload="none" width="1640" height="960"></video>
+        ) : (
+          <img src={agentMedia} alt="Termide agent panel" class="screenshot" loading="lazy" />
+        )}
       </div>
       <div class="agent-items">
         {data.agent.items.map((item) => (
@@ -166,7 +180,7 @@ const custom = data.theme_custom;
       {data.themes.map((theme, i) => (
         <div class:list={['gallery-item', { extra: i >= data.gallery_initial }]} data-group={theme.group}>
           <div class="gallery-frame neon-border-hover">
-            <img src={`/assets/themes/${theme.id}.png`} alt={theme.name} loading="lazy" />
+            <img src={`/assets/themes/${theme.id}.webp`} alt={theme.name} loading="lazy" decoding="async" width="820" height="480" />
             <div class="gallery-overlay"><span class="theme-name">{theme.name}</span></div>
           </div>
         </div>

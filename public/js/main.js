@@ -110,11 +110,35 @@ function initHeroCarousel() {
         erase();
     }
 
-    // Switch screenshot
+    // Slides after the first come without a src (data-src): load one when it is about to show,
+    // so the page loads the first slide alone and the rest one at a time.
+    function loadSlide(index) {
+        const el = screenshots[index];
+        if (!el || !el.dataset.src) return;
+        if (el.dataset.poster) el.poster = el.dataset.poster;
+        el.src = el.dataset.src;
+        delete el.dataset.src;
+        if (el.tagName === 'VIDEO') el.preload = 'auto';
+    }
+
+    // Switch screenshot; a recording plays from the start while it shows
     function showScreenshot(index) {
+        loadSlide(index);
         screenshots.forEach((s, i) => {
             s.classList.toggle('active', i === index);
+            if (s.tagName !== 'VIDEO') return;
+            if (i === index) {
+                s.currentTime = 0;
+                s.play().catch(() => {});
+            } else {
+                s.pause();
+            }
         });
+        // Fetch the next slide while this one shows (it stays up for several seconds)
+        const preloadNext = () => loadSlide((index + 1) % screenshots.length);
+        const current = screenshots[index];
+        if (current.tagName === 'IMG' && !current.complete) current.addEventListener('load', preloadNext, { once: true });
+        else preloadNext();
     }
 
     // Main carousel loop
@@ -192,18 +216,14 @@ function fallbackCopy(text) {
 function initLightbox() {
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = lightbox.querySelector('.lightbox-image');
+    const lightboxVideo = lightbox.querySelector('.lightbox-video');
     const lightboxClose = lightbox.querySelector('.lightbox-close');
     const galleryItems = document.querySelectorAll('.gallery-frame:not(.placeholder .gallery-frame)');
 
     galleryItems.forEach(item => {
         const img = item.querySelector('img');
         if (img) {
-            item.addEventListener('click', () => {
-                lightboxImg.src = img.src;
-                lightboxImg.alt = img.alt;
-                lightbox.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            });
+            item.addEventListener('click', () => openLightbox(img));
         }
     });
 
@@ -216,13 +236,42 @@ function initLightbox() {
         });
     }
     // Screenshots in blog posts (`data-lightbox` on their frame)
-    document.querySelectorAll('.agent-shot img, [data-lightbox] img').forEach(img => {
+    document.querySelectorAll('.agent-shot img, .agent-shot video, [data-lightbox] img').forEach(img => {
         img.addEventListener('click', () => openLightbox(img));
     });
 
-    function openLightbox(img) {
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
+    // The agent recording: fetched when it comes near the screen, played only while in view
+    const agentVideo = document.querySelector('.agent-shot video[data-src]');
+    if (agentVideo) {
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) { agentVideo.pause(); return; }
+                if (agentVideo.dataset.src) {
+                    agentVideo.src = agentVideo.dataset.src;
+                    delete agentVideo.dataset.src;
+                    if (still) agentVideo.controls = true;
+                }
+                if (!still) agentVideo.play().catch(() => {});
+            });
+        }, { rootMargin: '300px 0px' });
+        io.observe(agentVideo);
+    }
+
+    function openLightbox(el) {
+        const src = el.currentSrc || el.src || el.dataset.src;
+        if (!src) return;
+        const isVideo = el.tagName === 'VIDEO';
+        lightboxImg.hidden = isVideo;
+        lightboxVideo.hidden = !isVideo;
+        if (isVideo) {
+            lightboxVideo.src = src;
+            lightboxVideo.setAttribute('aria-label', el.getAttribute('aria-label') || '');
+            lightboxVideo.play().catch(() => {});
+        } else {
+            lightboxImg.src = src;
+            lightboxImg.alt = el.alt;
+        }
         lightbox.classList.add('active');
         document.body.style.overflow = 'hidden';
     }
@@ -244,8 +293,11 @@ function initLightbox() {
     function closeLightbox() {
         lightbox.classList.remove('active');
         document.body.style.overflow = '';
+        lightboxVideo.pause();
         setTimeout(() => {
             lightboxImg.src = '';
+            lightboxVideo.removeAttribute('src');
+            lightboxVideo.load();
         }, 300);
     }
 }

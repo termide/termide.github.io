@@ -48,7 +48,9 @@ function checkStrings(data) {
 
 function checkAssets(data) {
   const paths = new Set([...data.slides.map((s) => s.image), data.agent.image, data.og_image]);
-  for (const theme of data.themes) paths.add(`assets/themes/${theme.id}.png`);
+  // A video's poster is its first frame, made with it by scripts/optimize-shots.sh.
+  for (const p of [...paths]) if (p.endsWith('.mp4')) paths.add(p.replace(/\.mp4$/, '-poster.webp'));
+  for (const theme of data.themes) paths.add(`assets/themes/${theme.id}.webp`);
   return [...paths].sort().filter((p) => !existsSync(join('public', p))).map((p) => `missing asset public/${p}`);
 }
 
