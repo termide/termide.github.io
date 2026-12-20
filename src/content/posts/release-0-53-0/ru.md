@@ -1,5 +1,5 @@
 ---
-sourceHash: "a976c67f2fcc"
+sourceHash: "a5e59b9980ad"
 title: "Termide 0.53.0: у каждой роли своя модель"
 description: "Что нового в termide 0.53.0: 2 дополнения, 1 изменение и 3 исправления."
 date: 2026-12-20
@@ -7,6 +7,7 @@ kind: release
 version: 0.53.0
 cover: ./cover.jpg
 coverAlt: "Постер выпуска Termide 0.53.0"
+video: "https://www.youtube.com/watch?v=TsY6EiBZR-A"
 ---
 
 ## Добавлено

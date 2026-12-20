@@ -6,6 +6,7 @@ kind: release
 version: 0.53.0
 cover: ./cover.jpg
 coverAlt: "Termide 0.53.0 release poster"
+video: "https://www.youtube.com/watch?v=TsY6EiBZR-A"
 ---
 
 ## Added

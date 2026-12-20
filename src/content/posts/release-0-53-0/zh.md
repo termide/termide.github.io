@@ -1,5 +1,5 @@
 ---
-sourceHash: "a976c67f2fcc"
+sourceHash: "a5e59b9980ad"
 title: "Termide 0.53.0：每个角色用自己的模型"
 description: "termide 0.53.0 带来了什么：2 项新增、1 项变更和 3 项修复。"
 date: 2026-12-20
@@ -7,6 +7,7 @@ kind: release
 version: 0.53.0
 cover: ./cover.jpg
 coverAlt: "Termide 0.53.0 发布海报"
+video: "https://www.youtube.com/watch?v=TsY6EiBZR-A"
 ---
 
 ## 新增
