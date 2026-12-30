@@ -82,7 +82,7 @@ Being detachable has one condition: it has to be arranged in advance. A termide 
 always_detachable = true
 ```
 
-The same can be switched on in Settings (<Keys k="Alt+P" />), under **General**, with the **Always detachable (Unix)** checkbox.
+The same can be switched on in Settings (<Keys k="Alt+P" />), under **General**, with the **Always detachable (Unix, after a restart)** checkbox.
 
 Just keep in mind that from then on closing a window no longer closes termide, and not only on the server but on your laptop too. Its shells and language servers keep running as well, so look at `termide --list-instances` from time to time. There is one exception. When termide opens as `$EDITOR`, for example from `git commit`, the setting does not apply: git waits for the editor to close, and a detach would tell it the edit was finished when it was not.
 
