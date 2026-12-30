@@ -98,8 +98,8 @@
     }
   },
   "agent": {
-    "title": "// A coding agent that asks first",
-    "subtitle": "Describe a task; the model reads, edits and runs commands in your project, and every change waits for your approval.",
+    "title": "// A coding agent within the limits you set",
+    "subtitle": "Describe a task; the model reads, edits and runs commands in your project, and you choose whether every change waits for you or a reviewer model judges the risky ones.",
     "items": {
       "models": {
         "t": "Bring your own model",
@@ -139,7 +139,7 @@
       },
       "asks": {
         "t": "Wary of agents?",
-        "d": "It asks before every change, and <code>/undo</code> takes it back."
+        "d": "In <code>ask</code> mode it asks before every change, and <code>/undo</code> takes edits back."
       },
       "others": {
         "t": "Already on Claude Code or Codex?",
@@ -185,7 +185,7 @@
           },
           "remote": {
             "t": "Remote filesystems",
-            "d": "SFTP, FTP and FTPS in pure Rust; SMB and NFS through the OS mount."
+            "d": "SFTP, FTP, FTPS, SMB and NFS are built in, with nothing to mount."
           },
           "bgops": {
             "t": "Background operations",
@@ -269,7 +269,7 @@
         "cards": {
           "vault": {
             "t": "Password vault",
-            "d": "Passwords of SFTP, FTP, databases and git live in an encrypted vault under a master password (Argon2 + ChaCha20-Poly1305), never in bookmarks, layouts or logs."
+            "d": "Passwords of SFTP, FTP, databases and git live in an encrypted vault under a master password (Argon2 + XChaCha20-Poly1305), never in bookmarks, layouts or logs."
           },
           "offline": {
             "t": "Goes only where you point it",

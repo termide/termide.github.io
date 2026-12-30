@@ -1,5 +1,5 @@
 ---
-sourceHash: "0c73134ee8fc"
+sourceHash: "1ab674d79ba7"
 title: 不用 tmux 也能在服务器上工作
 subtitle: 关掉 SSH，一小时后回来，一切都还在原处
 description: "分离运行的 termide 在终端关闭后继续工作：编辑器、shell、语言服务器和耗时的构建都会等你重新连接，中间不需要 tmux。"
@@ -83,7 +83,7 @@ termide --kill my-project
 always_detachable = true
 ```
 
-也可以在 **设置**（<Keys k="Alt+P" />）的 **常规** 中勾选 **始终可分离实例（Unix）** 来开启。
+也可以在 **设置**（<Keys k="Alt+P" />）的 **常规** 中勾选 **始终可分离实例（Unix，重启后生效）** 来开启。
 
 只是要记住，从此关闭窗口不再会关闭 termide，不仅在服务器上，在你的笔记本上也一样。它的 shell 和语言服务器也会继续运行，所以不时看一眼 `termide --list-instances`。有一个例外：termide 作为 `$EDITOR` 打开时，比如由 `git commit` 打开，这个设置不起作用：git 在等编辑器关闭，分离会让它以为编辑已经完成，而实际上并没有。
 
